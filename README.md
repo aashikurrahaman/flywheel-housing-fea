@@ -2,7 +2,7 @@
 
 *M1 International Master in Transportation and Energy, INSA Hauts-de-France · Finite Element Method course (O7M1METE) · December 2025*
 
-A flywheel housing is the heavy cast cover bolted to the back of an engine block. It encloses the flywheel and usually carries the gearbox or the generator. This one belongs to the **Baudouin 12M26**, a 31.8-litre V12 marine diesel engine with 150 mm bore and stroke ([manufacturer datasheet](https://baudouin.com/wp-content/uploads/2022/11/12M26.3-IMO-III-YACHTING-BAUDOUIN-MARINE-ENGINE-2025.pdf)). The course question was simple: held only by its 14 bolts, how much does the housing deform and how stressed does it get under its own weight?
+A flywheel housing is the heavy cast cover bolted to the back of an engine block. It encloses the flywheel and usually carries the gearbox or the generator. This one belongs to the **Baudouin 12M26**, a 31.8-litre V12 marine diesel engine with 150 mm bore and stroke ([manufacturer datasheet](https://baudouin.com/wp-content/uploads/2025/11/12m26.3-imo-III-baudouin-marine-auxiliary.pdf)). The course question was simple: held only by its 14 bolts, how much does the housing deform and how stressed does it get under its own weight?
 
 I built and solved the model in ANSYS Mechanical APDL. This page explains the set-up and the results, together with the sanity checks I added afterwards, when I went back over the model for this write-up.
 
@@ -129,7 +129,7 @@ All images are my own ANSYS screenshots from 13 December 2025. The ANSYS databas
 
 1. Ansys, *Mechanical APDL Element Reference*: SOLID187, 3-D 10-node tetrahedral structural solid.
 2. ASTM A220/A220M, *Standard Specification for Pearlitic Malleable Iron*, ASTM International (grade 40010: 414 MPa tensile, 276 MPa yield, 10 % elongation minimum).
-3. Moteurs Baudouin, [12M26.3 marine engine datasheet](https://baudouin.com/wp-content/uploads/2022/11/12M26.3-IMO-III-YACHTING-BAUDOUIN-MARINE-ENGINE-2025.pdf) (V12, 150 × 150 mm bore and stroke, 31.8 L).
+3. Moteurs Baudouin, [12M26.3 IMO III auxiliary marine engine datasheet](https://baudouin.com/wp-content/uploads/2025/11/12m26.3-imo-III-baudouin-marine-auxiliary.pdf) (V12, 150 × 150 mm bore and stroke, 31.8 L).
 4. R. D. Cook, D. S. Malkus, M. E. Plesha and R. J. Witt, *Concepts and Applications of Finite Element Analysis*, Wiley: convergence and stress singularities.
 5. W. C. Young and R. G. Budynas, *Roark's Formulas for Stress and Strain*, McGraw-Hill: cantilever beam formulas.
 6. INSA Hauts-de-France, O7M1METE Finite Element Method, project brief (course material, not reproduced here).
