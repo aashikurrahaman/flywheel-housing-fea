@@ -14,12 +14,12 @@ I built and solved the model in ANSYS Mechanical APDL. This page explains the se
 | **Software** | ANSYS Mechanical APDL 2025 R2, Student edition |
 | **Geometry** | Supplied with the course as an ANSYS database (not included here) |
 
-## In short
+## Summary
 
 - Under its own weight, with the bolt holes held fixed, the housing moves by **at most 0.96 µm**, at the free edge of its outer rim, the point farthest from the bolted face.
 - Almost the whole casting carries **less than 0.14 MPa** of von Mises stress. The highest value, **1.24 MPa**, sits on a single node at a sharp edge next to a fixed bolt hole, where the mesh is coarse. That makes it a numerical hot spot rather than a stress you can trust.
 - **Even taken at face value, 1.24 MPa is about 1/220 of the yield strength** of the cast iron (276 MPa). Self-weight alone is nowhere near a problem for this part. The interesting work would be the real service loads (see [what the model leaves out](#what-the-model-leaves-out)).
-- When I re-checked the model for this page, I confirmed three things. The units in the saved database are consistent (mm, tonne, second, so stresses are in MPa). The "strain" in my note is simply stress divided by Young's modulus at the hot spot. And the 276 MPa I had called the tensile strength is in fact the grade's minimum yield strength; the tensile strength is 414 MPa.
+- Three checks on the saved model: the units are consistent (mm, tonne, second, so stresses are in MPa); the "strain" in my note is simply stress divided by Young's modulus at the hot spot; and the 276 MPa I had called the tensile strength is the grade's minimum yield strength (the tensile strength is 414 MPa).
 
 ## Model set-up
 
@@ -39,7 +39,7 @@ I built and solved the model in ANSYS Mechanical APDL. This page explains the se
 
 **A note on units.** ANSYS has no built-in units: every value must be entered in one consistent system, and nothing warns you if you mix them. For this page I looked inside the saved database. The material record reads E = 186130, ν = 0.27 and ρ = 7.15 × 10⁻⁹. That is the millimetre–tonne–second system (7150 kg/m³ = 7.15 × 10⁻⁹ t/mm³), in which forces come out in newtons, stresses in MPa and displacements in mm. The **0.962E-03** printed on the displacement plots is therefore **0.962 µm**.
 
-## Results
+## Outputs
 
 ### Displacement
 
@@ -109,7 +109,7 @@ The study answers the question it was given, which is self-weight only. A housin
 - The single highest number in a linear FE model often belongs to the mesh as much as to the part. Look at where it sits before quoting it.
 - A five-line hand calculation is the quickest way to catch a unit mistake. In ANSYS it would be a factor of 1000.
 
-## Files
+## Attachments
 
 ```
 ├── README.md
@@ -125,7 +125,7 @@ The study answers the question it was given, which is self-weight only. A housin
 
 All images are my own ANSYS screenshots from 13 December 2025. The ANSYS database is not included because the geometry was supplied with the course.
 
-## References
+## Literature
 
 1. Ansys, *Mechanical APDL Element Reference*: SOLID187, 3-D 10-node tetrahedral structural solid.
 2. ASTM A220/A220M, *Standard Specification for Pearlitic Malleable Iron*, ASTM International (grade 40010: 414 MPa tensile, 276 MPa yield, 10 % elongation minimum).
