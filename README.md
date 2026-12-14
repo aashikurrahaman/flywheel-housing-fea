@@ -21,7 +21,7 @@ I built and solved the model in ANSYS Mechanical APDL. This page explains the se
 - **Even taken at face value, 1.24 MPa is about 1/220 of the yield strength** of the cast iron (276 MPa). Self-weight alone is nowhere near a problem for this part. The interesting work would be the real service loads (see [what the model leaves out](#what-the-model-leaves-out)).
 - Three checks on the saved model: the units are consistent (mm, tonne, second, so stresses are in MPa); the "strain" in my note is simply stress divided by Young's modulus at the hot spot; and the 276 MPa I had called the tensile strength is the grade's minimum yield strength (the tensile strength is 414 MPa).
 
-## Model set-up
+## Assumptions, boundary conditions and meshing
 
 | Item | Choice | Note |
 |---|---|---|
@@ -39,7 +39,7 @@ I built and solved the model in ANSYS Mechanical APDL. This page explains the se
 
 **A note on units.** ANSYS has no built-in units: every value must be entered in one consistent system, and nothing warns you if you mix them. For this page I looked inside the saved database. The material record reads E = 186130, ν = 0.27 and ρ = 7.15 × 10⁻⁹. That is the millimetre–tonne–second system (7150 kg/m³ = 7.15 × 10⁻⁹ t/mm³), in which forces come out in newtons, stresses in MPa and displacements in mm. The **0.962E-03** printed on the displacement plots is therefore **0.962 µm**.
 
-## Outputs
+## Results
 
 ### Displacement
 
@@ -78,7 +78,7 @@ The pattern is what you would expect from a part held on one face. Close to the 
 | Von Mises stress, maximum | 1.24 MPa | One node at a sharp edge next to a fixed bolt hole |
 | Elastic strain at the maximum | 6.65 × 10⁻⁶ | Same node |
 
-## Checking the answer
+## Results analysis and interpretation
 
 When an FE model gives a colourful picture, it is worth asking whether the numbers make sense before believing them. These are the checks I did for this page.
 
@@ -103,13 +103,13 @@ The study answers the question it was given, which is self-weight only. A housin
 4. **Run a modal analysis.** A four-stroke V12 fires six times per revolution, so at 1800 rpm the main excitation is 30 × 6 = **180 Hz**. The housing's first natural frequencies should stay clear of it and its harmonics.
 5. **Check fatigue.** Cast iron under engine vibration is a fatigue problem long before it is a strength problem.
 
-## What I took away from it
+## Conclusion
 
 - A contour plot is only as good as the units, supports and mesh behind it. Each of my three headline numbers needed context before it meant anything: the units for the deflection, the mesh for the stress, and the definition for the strain.
 - The single highest number in a linear FE model often belongs to the mesh as much as to the part. Look at where it sits before quoting it.
 - A five-line hand calculation is the quickest way to catch a unit mistake. In ANSYS it would be a factor of 1000.
 
-## Attachments
+## Files
 
 ```
 ├── README.md
@@ -125,7 +125,7 @@ The study answers the question it was given, which is self-weight only. A housin
 
 All images are my own ANSYS screenshots from 13 December 2025. The ANSYS database is not included because the geometry was supplied with the course.
 
-## Literature
+## References
 
 1. Ansys, *Mechanical APDL Element Reference*: SOLID187, 3-D 10-node tetrahedral structural solid.
 2. ASTM A220/A220M, *Standard Specification for Pearlitic Malleable Iron*, ASTM International (grade 40010: 414 MPa tensile, 276 MPa yield, 10 % elongation minimum).
