@@ -109,22 +109,6 @@ The study answers the question it was given, which is self-weight only. A housin
 - The single highest number in a linear FE model often belongs to the mesh as much as to the part. Look at where it sits before quoting it.
 - A five-line hand calculation is the quickest way to catch a unit mistake. In ANSYS it would be a factor of 1000.
 
-## Files
-
-```
-├── README.md
-└── images/
-    ├── mesh_summary.png            model size from ANSYS
-    ├── displacement_front.jpg      USUM, front view
-    ├── displacement_side.jpg       USUM, side view
-    ├── displacement_side_zoom.jpg  USUM, rim close-up
-    ├── stress_front.jpg            SEQV, front view
-    ├── stress_iso.jpg              SEQV, isometric view of the ribbed side
-    └── stress_peak_zoom.jpg        SEQV, zoom on the 1.24 MPa node
-```
-
-All images are my own ANSYS screenshots from 13 December 2025. The ANSYS database is not included because the geometry was supplied with the course.
-
 ## References
 
 1. Ansys, *Mechanical APDL Element Reference*: SOLID187, 3-D 10-node tetrahedral structural solid.
